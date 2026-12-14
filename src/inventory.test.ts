@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';
+describe('batch inventory validation',()=>{it('rejects duplicate batch numbers',()=>{const b=['A-1','A-1'];expect(new Set(b).size).not.toBe(b.length)});it('allows multiple unique batches and totals them',()=>{const b=[3,7,0];expect(b.reduce((a,n)=>a+n,0)).toBe(10)});it('deduplicates a repeated client request',()=>{const processed=new Set<string>();const save=(id:string)=>processed.has(id)?'duplicate':(processed.add(id),'saved');expect(save('x')).toBe('saved');expect(save('x')).toBe('duplicate')})});

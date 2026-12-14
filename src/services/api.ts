@@ -1,0 +1,28 @@
+const API_URL=import.meta.env.VITE_API_URL||'';
+export type ApiSession={token:string;expiresAt:number;user:{id:string;username:string;name:string;role:'admin'|'employee';active:boolean;mustChangePin:boolean}};
+export async function apiPost<T>(action:string,payload:Record<string,unknown>={}){if(!API_URL)throw new Error('Backend URL is not configured');const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action,...payload})});const j=await r.json();if(!j.ok)throw new Error(j.error||'Backend request failed');return j.data as T;}
+export const apiLogin=(username:string,pin:string)=>apiPost<ApiSession>('login',{username,pin});
+export const apiLogout=(token:string)=>apiPost<{loggedOut:boolean}>('logout',{token});
+export const apiBootstrap=(token:string)=>fetch(`${API_URL}?token=${encodeURIComponent(token)}`).then(async r=>{const j=await r.json();if(!j.ok)throw new Error(j.error||'Session expired');return j.data;});
+export type InventorySession={id:string;pharmacyId:string;status:'Active';openedAt:string;startedBy:string;startedByName:string};
+export const apiGetOrCreateInventorySession=(token:string,pharmacyId:string)=>apiPost<InventorySession>('getOrCreateInventorySession',{token,pharmacyId});
+export type ActiveReservation={medicationId:string;userId:string;expiresAt:number};
+export const apiListActiveReservations=(token:string,sessionId:string,pharmacyId:string)=>apiPost<ActiveReservation[]>('listActiveReservations',{token,sessionId,pharmacyId});
+export const apiListCompletedMedications=(token:string,sessionId:string,pharmacyId:string)=>apiPost<string[]>('listCompletedMedications',{token,sessionId,pharmacyId});
+export const apiReserveMedication=(token:string,sessionId:string,pharmacyId:string,medicationId:string)=>apiPost<{reservationId:string;token:string;expiresAt:number;reused:boolean}>('reserveMedication',{token,sessionId,pharmacyId,medicationId});
+export const apiReleaseReservation=(token:string,sessionId:string,pharmacyId:string,medicationId:string)=>apiPost<{released:boolean}>('releaseReservation',{token,sessionId,pharmacyId,medicationId});
+export const apiSaveInventoryItem=(token:string,sessionId:string,pharmacyId:string,medicationId:string,batches:{batchNumber:string;expiryDate:string;quantity:number}[],clientRequestId:string)=>apiPost<{saved:boolean;itemId:string}>('saveInventoryItem',{token,sessionId,pharmacyId,medicationId,batches,clientRequestId});
+export type InventoryRecord={itemId:string;sessionId:string;pharmacyId:string;pharmacyName:string;medicationId:string;medicationName:string;totalQuantity:number;countedByUserId:string;countedByName:string;completedAt:string;batches:{batchNumber:string;expiryDate:string;quantity:number}[]};
+export const apiListInventoryRecords=(token:string)=>apiPost<InventoryRecord[]>('listInventoryRecords',{token});
+export const apiCorrectInventoryItem=(token:string,itemId:string,batches:{batchNumber:string;expiryDate:string;quantity:number}[])=>apiPost<{corrected:boolean;itemId:string;totalQuantity:number}>('correctInventoryItem',{token,itemId,batches});
+export type ManagedUser={id:string;username:string;name:string;role:'admin'|'employee';active:boolean;mustChangePin:boolean};
+export const apiListUsers=(token:string)=>apiPost<ManagedUser[]>('listUsers',{token});
+export const apiCreateUser=(token:string,name:string,username:string,role:'admin'|'employee')=>apiPost<{user:ManagedUser;temporaryPin:string}>('createUser',{token,name,username,role});
+export const apiSetUserActive=(token:string,userId:string,active:boolean)=>apiPost<{active:boolean}>('setUserActive',{token,userId,active});
+export const apiResetPin=(token:string,userId:string)=>apiPost<{temporaryPin:string}>('resetPin',{token,userId});
+export const apiChangePin=(token:string,currentPin:string,newPin:string,confirmPin:string)=>apiPost<{mustChangePin:boolean}>('changePin',{token,currentPin,newPin,confirmPin});
+export type Medication={id:string;name:string;code?:string;active:boolean;pharmacies:string[]};
+export const apiListMedications=(token:string)=>apiPost<Medication[]>('listMedications',{token});
+export const apiCreateMedication=(token:string,name:string,pharmacies:string[])=>apiPost<Medication>('createMedication',{token,name,pharmacies});
+export const apiUpdateMedication=(token:string,id:string,name:string,pharmacies:string[])=>apiPost<Medication>('updateMedication',{token,id,name,pharmacies});
+export const apiSetMedicationActive=(token:string,id:string,active:boolean)=>apiPost<{id:string;active:boolean}>('setMedicationActive',{token,id,active});
