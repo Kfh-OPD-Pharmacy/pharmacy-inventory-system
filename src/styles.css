@@ -34,3 +34,50 @@ main:has(.workflow-layout)>header .user-chip{margin-left:auto}
 main:has(.workflow-layout)>header .icon-button{flex:0 0 38px}
 @media(max-width:759px){main:has(.workflow-layout)>header{width:100%;gap:8px}main:has(.workflow-layout)>header .user-chip{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .icon-only-control{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;background:transparent;border:0;color:#168fb3}.icon-only-control:hover,.icon-only-control:focus-visible{background:#edf8fa}.records-panel .inventory-controls{display:flex;align-items:center;gap:10px}.records-print{margin-left:auto;flex:0 0 38px}.records-print:disabled{opacity:.45;cursor:not-allowed}@media(max-width:520px){.records-panel .inventory-controls{align-items:stretch}.records-print{margin-left:0;align-self:center}}
+/* Mobile-first PWA refinements */
+@media(max-width:759px){
+ body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+ main{width:100%;max-width:none;padding:calc(14px + env(safe-area-inset-top)) 14px 24px}
+ header{min-height:52px;padding:0 0 16px;gap:8px;align-items:center}
+ header .mark{width:42px;height:42px;flex:0 0 42px}
+ header h1{font-size:16px}
+ header small{font-size:10px}
+ header .user-chip{font-size:12px;padding:8px 10px;min-height:36px}
+ header .icon-button{width:42px;height:42px;min-width:42px}
+ main:has(.workflow-layout)>.hero{margin-bottom:12px;border-radius:16px;padding:18px 16px;width:100%}
+ .hero h2{font-size:24px;line-height:1.15}
+ .session-pharmacy{font-size:14px;max-width:100%;padding-top:8px;padding-bottom:8px}
+ .workflow-layout{width:100%;gap:12px}
+ .panel{width:100%;padding:16px;border-radius:16px}
+ .panel-head{margin-bottom:14px}
+ .panel-head h3{font-size:18px}
+ .inventory-controls{grid-template-columns:1fr;gap:8px}
+ .inventory-controls .simple-input,.inventory-controls select{min-height:44px;padding:10px 12px}
+ .meds{max-height:none;overflow:visible;margin-top:8px}
+ .med{min-height:52px;padding:14px 4px;font-size:14px}
+ .med>svg{width:42px;height:42px;padding:11px;border-radius:10px;background:#edf8fa;flex:0 0 42px}
+ .batch-head,.batch{grid-template-columns:1.2fr 1.2fr .8fr;gap:6px}
+ .batch input{min-height:44px;padding:10px 8px;font-size:13px}
+ .add{min-height:44px;padding:10px 0}
+ .primary{min-height:46px}
+ .detail-header .small-button{width:42px;height:42px}
+ .records-panel .inventory-controls{display:flex;flex-wrap:wrap;gap:8px}
+ .records-panel .inventory-controls .simple-input{width:100%;flex:1 1 100%;min-height:44px}
+ .records-panel .inventory-controls select{flex:1 1 0;min-width:0;min-height:42px}
+ .records-print{width:42px;height:42px;min-width:42px}
+ .records-table-wrap{max-width:100%;overflow-x:auto}
+ .correction-backdrop{padding:12px env(safe-area-inset-right) 12px env(safe-area-inset-left)}
+ .correction-modal{width:min(680px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;padding:18px}
+ .correction-row{grid-template-columns:1fr;gap:8px}
+ .medication-table-wrap{max-width:100%;overflow-x:auto}
+ .medication-modal{max-height:calc(100dvh - 24px);overflow-y:auto}
+}
+@media(max-width:380px){
+ main{padding-left:12px;padding-right:12px}
+ header{gap:6px}
+ header .user-chip{max-width:34vw}
+ .panel{padding:14px}
+ .batch-head{font-size:9px}
+ .batch{grid-template-columns:1fr 1fr}
+ .batch input:last-child{grid-column:1/-1}
+}
