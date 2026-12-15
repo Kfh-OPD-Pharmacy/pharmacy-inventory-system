@@ -27,6 +27,20 @@ jobs:
       - run: npm run build
         env:
           VITE_API_URL: ${{ vars.VITE_API_URL }}
+      - name: Verify current production artifact
+        shell: bash
+        run: |
+          echo "Building commit: $(git rev-parse HEAD)"
+          test -f dist/index.html
+          css_files=(dist/assets/*.css)
+          test -e "${css_files[0]}"
+          echo "Generated CSS: ${css_files[*]}"
+          echo "Generated index.html:"
+          cat dist/index.html
+          grep -q 'assets/.*\.css' dist/index.html
+          grep -q '@media(max-width:759px)' "${css_files[@]}"
+          grep -q 'safe-area-inset' "${css_files[@]}"
+          echo "Verified approved mobile-responsive CSS in generated artifact."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -39,5 +53,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
 
 
